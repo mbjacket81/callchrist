@@ -7,11 +7,14 @@ interface Props {
   description?: string;
   jsonLd?: Record<string, unknown>;
   image?: string; // path to a 1200x630 share image
+  noindex?: boolean;
 }
 
-const { title, description = SITE.description, jsonLd, image = '/cards/home.png' } = Astro.props;
+const { title, description = SITE.description, jsonLd, image = '/cards/home.png', noindex = false } = Astro.props;
 const imageUrl = new URL(image, SITE.url).toString();
-const canonical = new URL(Astro.url.pathname, SITE.url).toString().replace(/\/$/, '') || SITE.url;
+// Pages are served with a trailing slash (e.g. /moments/anxiety/); the canonical URL must match.
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(path, SITE.url).toString();
 const fullTitle = title === SITE.name ? `${SITE.name} | ${SITE.tagline}` : `${title} | ${SITE.name}`;
 ---
 <!doctype html>
@@ -21,7 +24,7 @@ const fullTitle = title === SITE.name ? `${SITE.name} | ${SITE.tagline}` : `${ti
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#faf7f2" />
@@ -66,8 +69,8 @@ const fullTitle = title === SITE.name ? `${SITE.name} | ${SITE.tagline}` : `${ti
       <div class="wrap-wide">
         <a class="logo" href="/">Call<span>Christ</span></a>
         <nav>
-          <a href="/moments">Hard moments</a>
-          <a href="/about">About</a>
+          <a href="/moments/">Hard moments</a>
+          <a href="/about/">About</a>
         </nav>
       </div>
     </header>
@@ -86,7 +89,7 @@ const fullTitle = title === SITE.name ? `${SITE.name} | ${SITE.tagline}` : `${ti
           If you are in crisis or thinking about suicide, call or text <a href="tel:988">988</a> (US) or your local emergency number.
         </p>
         <p>
-          <a href="/moments">All moments</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a>
+          <a href="/moments/">All moments</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a>
           {SITE.donateUrl && <> · <a href={SITE.donateUrl}>Support this ministry</a></>}
         </p>
         <p>© {new Date().getFullYear()} {SITE.name}</p>

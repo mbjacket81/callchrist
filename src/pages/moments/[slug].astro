@@ -23,7 +23,7 @@ const related = [
   ...all.filter((e) => e.data.category === d.category && e.id !== entry.id && !d.related.includes(e.id)),
 ].slice(0, 4);
 
-const url = `${SITE.url}/moments/${entry.id}`;
+const url = `${SITE.url}/moments/${entry.id}/`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -41,7 +41,7 @@ const jsonLd = {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
-        { '@type': 'ListItem', position: 2, name: 'Hard moments', item: `${SITE.url}/moments` },
+        { '@type': 'ListItem', position: 2, name: 'Hard moments', item: `${SITE.url}/moments/` },
         { '@type': 'ListItem', position: 3, name: d.title, item: url },
       ],
     },
@@ -50,7 +50,7 @@ const jsonLd = {
 ---
 <Base title={d.seoTitle} description={d.description} jsonLd={jsonLd} image={`/cards/${entry.id}.png`}>
   <article class="moment wrap">
-    <p class="eyebrow"><a href="/moments">Hard moments</a> · {CATEGORIES[d.category]}</p>
+    <p class="eyebrow"><a href="/moments/">Hard moments</a> · {CATEGORIES[d.category]}</p>
     <h1>{d.title}</h1>
     <p class="opening">{d.opening}</p>
     <p class="jump"><a class="btn btn-ghost" href="#pray">Pray now</a></p>
@@ -85,7 +85,7 @@ const jsonLd = {
         <h2>You may also need</h2>
         <ul>
           {related.map((r) => (
-            <li><a href={`/moments/${r!.id}`}>{r!.data.title}</a></li>
+            <li><a href={`/moments/${r!.id}/`}>{r!.data.title}</a></li>
           ))}
         </ul>
       </section>

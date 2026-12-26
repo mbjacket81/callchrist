@@ -1,0 +1,14 @@
+// Cloudflare Worker config for callchrist.com: a static Astro site served from ./dist.
+// Custom domains (callchrist.com, www) are managed in the Cloudflare dashboard,
+// so no "routes" are listed here; Wrangler leaves dashboard routes alone when this file has none.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "callchrist",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "workers_dev": false
+}

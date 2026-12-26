@@ -31,7 +31,7 @@ const jsonLd = {
       <h2 id="featured-title">{SITE.featuredHeading}</h2>
       <div class="grid">
         {featured.map((m) => (
-          <a class="card card-featured" href={`/moments/${m.id}`}>
+          <a class="card card-featured" href={`/moments/${m.id}/`}>
             <strong>{m.data.title}</strong>
             <span>{m.data.verses[0].ref}</span>
           </a>

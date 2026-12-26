@@ -12,7 +12,7 @@ const groups = (Object.keys(CATEGORIES) as CategoryKey[])
     <h2>{g.label}</h2>
     <div class="grid">
       {g.items.map((m) => (
-        <a class="card" href={`/moments/${m.id}`}>
+        <a class="card" href={`/moments/${m.id}/`}>
           <strong>{m.data.title}</strong>
           <span>{m.data.verses[0].ref}</span>
         </a>
