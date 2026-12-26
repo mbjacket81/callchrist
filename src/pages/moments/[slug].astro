@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Signup from '../../components/Signup.astro';
 import CrisisNote from '../../components/CrisisNote.astro';
+import Share from '../../components/Share.astro';
 import { SITE } from '../../site.config';
 import { CATEGORIES } from '../../categories';
 
@@ -33,6 +34,7 @@ const jsonLd = {
       datePublished: d.published.toISOString(),
       dateModified: (d.updated ?? d.published).toISOString(),
       mainEntityOfPage: url,
+      image: `${SITE.url}/cards/${entry.id}.png`,
       publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
     },
     {
@@ -46,7 +48,7 @@ const jsonLd = {
   ],
 };
 ---
-<Base title={d.seoTitle} description={d.description} jsonLd={jsonLd}>
+<Base title={d.seoTitle} description={d.description} jsonLd={jsonLd} image={`/cards/${entry.id}.png`}>
   <article class="moment wrap">
     <p class="eyebrow"><a href="/moments">Hard moments</a> · {CATEGORIES[d.category]}</p>
     <h1>{d.title}</h1>
@@ -73,6 +75,8 @@ const jsonLd = {
       {d.prayer.trim().split('\n').filter(Boolean).map((line) => <p>{line}</p>)}
       <p class="amen">In Jesus' name, amen.</p>
     </section>
+
+    <Share url={url} title={d.title} pinImage={`${SITE.url}/pins/${entry.id}.png`} />
 
     <Signup />
 

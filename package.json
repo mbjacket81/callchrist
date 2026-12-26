@@ -8,7 +8,9 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
-    "astro": "^7.4.13"
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^7.4.13",
+    "satori": "^0.67.1"
   },
   "type": "module",
   "private": true

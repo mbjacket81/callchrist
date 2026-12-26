@@ -138,15 +138,39 @@ h2 { font-size: 1.45rem; margin: 2.5rem 0 0.75rem; }
 
 .prose p { margin: 0 0 1.1rem; }
 
-/* SendFox embed: match the site's inputs and button */
-.sendfox-embed form { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
-.sendfox-embed p { margin: 0; color: inherit; }
-.sendfox-embed label { position: absolute; left: -999px; }
-.sendfox-embed input[type=email], .sendfox-embed input[type=text] {
-  flex: 1 1 14rem; width: 100%; padding: 0.7rem 1rem; border: 1px solid var(--line); border-radius: 999px;
-  background: var(--bg); color: var(--ink); font: inherit;
+/* SendFox embed: SendFox sets inline styles, so these rules need !important to match the site. */
+.sendfox-embed { max-width: none !important; }
+.sendfox-embed .sendfox-embed-card {
+  background: transparent !important; border: 0 !important; box-shadow: none !important;
+  padding: 0 !important; color: inherit !important; font-family: var(--sans) !important;
+}
+.sendfox-embed form { flex-direction: row !important; flex-wrap: wrap !important; align-items: center !important; gap: 0.5rem !important; }
+.sendfox-embed form > div:first-child { flex: 1 1 14rem; }
+.sendfox-embed label {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.sendfox-embed input[type=email] {
+  width: 100% !important; padding: 0.7rem 1rem !important; border: 1px solid var(--line) !important;
+  border-radius: 999px !important; background: var(--bg) !important; color: var(--ink) !important;
+  font: 1rem var(--sans) !important;
 }
 .sendfox-embed button, .sendfox-embed input[type=submit] {
-  background: var(--accent); color: #fff; border: 0; padding: 0.75rem 1.4rem; border-radius: 999px;
-  font: 600 1rem var(--sans); cursor: pointer;
+  background: var(--accent) !important; color: #fff !important; border: 0 !important;
+  padding: 0.75rem 1.4rem !important; border-radius: 999px !important;
+  font: 600 1rem var(--sans) !important; cursor: pointer;
 }
+@media (prefers-color-scheme: dark) {
+  .sendfox-embed button, .sendfox-embed input[type=submit] { color: #1c1a17 !important; }
+}
+
+/* Share box */
+.share { text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 2rem 0; margin: 2.5rem 0; }
+.share h2 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+.share p { margin: 0 0 1.1rem; color: var(--muted); }
+.share-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.share-buttons .btn { padding: 0.6rem 1.1rem; font-size: 0.95rem; }
+
+/* Seasonal featured moments on the homepage */
+.featured { margin-bottom: 1rem; }
+.featured h2 { font-size: 1.15rem; margin: 0 0 0.85rem; color: var(--accent); font-family: var(--sans); font-weight: 600; }
+.card-featured { background: var(--accent-soft); border-color: transparent; }

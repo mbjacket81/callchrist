@@ -1,0 +1,57 @@
+---
+// "Share this prayer" box: uses the phone's share sheet when available,
+// with text, Facebook, Pinterest, email and copy-link fallbacks.
+interface Props {
+  url: string;        // full page URL
+  title: string;      // moment title, e.g. "When you're afraid"
+  pinImage: string;   // full URL of the tall Pinterest image
+}
+const { url, title, pinImage } = Astro.props;
+const message = `${title}: here's a verse and a prayer that might help.`;
+const enc = encodeURIComponent;
+const links = {
+  sms: `sms:?&body=${enc(`${message} ${url}`)}`,
+  facebook: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`,
+  pinterest: `https://www.pinterest.com/pin/create/button/?url=${enc(url)}&media=${enc(pinImage)}&description=${enc(`${title} | Bible verses and a prayer`)}`,
+  email: `mailto:?subject=${enc(title)}&body=${enc(`${message}\n\n${url}`)}`,
+};
+---
+<section class="share" aria-labelledby="share-title" data-url={url} data-title={title} data-text={message}>
+  <h2 id="share-title">Know someone who needs this?</h2>
+  <p>Send them this prayer. A short message can mean more than you know.</p>
+  <div class="share-buttons">
+    <button type="button" class="btn share-native" hidden>Share this prayer</button>
+    <a class="btn btn-ghost" href={links.sms} data-share="sms">Text it</a>
+    <a class="btn btn-ghost" href={links.facebook} target="_blank" rel="noopener" data-share="facebook">Facebook</a>
+    <a class="btn btn-ghost" href={links.pinterest} target="_blank" rel="noopener" data-share="pinterest">Pinterest</a>
+    <a class="btn btn-ghost" href={links.email} data-share="email">Email</a>
+    <button type="button" class="btn btn-ghost share-copy" data-share="copy">Copy link</button>
+  </div>
+</section>
+
+<script>
+  const box = document.querySelector<HTMLElement>('.share');
+  if (box) {
+    const { url = '', title = '', text = '' } = box.dataset;
+    const track = (method: string) => {
+      const w = window as unknown as { dataLayer?: unknown[] };
+      (w.dataLayer = w.dataLayer || []).push({ event: 'share', method, content_type: 'prayer', item_id: location.pathname });
+    };
+    const native = box.querySelector<HTMLButtonElement>('.share-native');
+    if (native && navigator.share) {
+      native.hidden = false;
+      native.addEventListener('click', async () => {
+        try { await navigator.share({ title, text, url }); track('native'); } catch { /* cancelled */ }
+      });
+    }
+    box.querySelectorAll<HTMLElement>('[data-share]').forEach((el) => {
+      if (el.dataset.share !== 'copy') el.addEventListener('click', () => track(el.dataset.share!));
+    });
+    const copy = box.querySelector<HTMLButtonElement>('.share-copy');
+    copy?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(url); copy.textContent = 'Link copied'; track('copy'); }
+      catch { prompt('Copy this link:', url); }
+      setTimeout(() => (copy.textContent = 'Copy link'), 2500);
+    });
+  }
+</script>

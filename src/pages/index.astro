@@ -3,6 +3,12 @@ import Base from '../layouts/Base.astro';
 import MomentGrid from '../components/MomentGrid.astro';
 import Signup from '../components/Signup.astro';
 import { SITE } from '../site.config';
+import { getCollection } from 'astro:content';
+
+const all = await getCollection('moments');
+const featured = SITE.featured
+  .map((id) => all.find((m) => m.id === id))
+  .filter((m): m is NonNullable<typeof m> => Boolean(m));
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -19,6 +25,20 @@ const jsonLd = {
     <a class="btn" href="#moments">Find your moment</a>
     <p class="hero-verse">"Call upon me in the day of trouble: I will deliver thee." <span style="white-space:nowrap">Psalm 50:15</span></p>
   </section>
+
+  {featured.length > 0 && (
+    <section class="wrap-wide featured" aria-labelledby="featured-title">
+      <h2 id="featured-title">{SITE.featuredHeading}</h2>
+      <div class="grid">
+        {featured.map((m) => (
+          <a class="card card-featured" href={`/moments/${m.id}`}>
+            <strong>{m.data.title}</strong>
+            <span>{m.data.verses[0].ref}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 
   <div class="wrap-wide" id="moments">
     <MomentGrid />

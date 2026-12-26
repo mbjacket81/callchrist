@@ -22,6 +22,11 @@ export const SITE = {
   // Cloudflare Web Analytics token (Dashboard > Analytics & Logs > Web Analytics).
   cfAnalyticsToken: '',
 
+  // Seasonal moments featured on the homepage. Change these (and the heading) each season,
+  // or set featured to [] to hide the section.
+  featuredHeading: 'For the new year',
+  featured: ['new-year', 'starting-over', 'breaking-a-habit', 'lonely-after-holidays', 'grief-during-holidays'],
+
   // Optional donation link (Stripe Payment Link, Buy Me a Coffee, etc.).
   donateUrl: '',
 };
